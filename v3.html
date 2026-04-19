@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- JavaScript / HTML
+     MatrixRain_v3
+     Matrix Dontyo (p5.js Cinematic Sequence v3) — 静止壁改良版
+     Version: 3.0.0
+-->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Dontyo v3 — シネマティック改良版</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background-color: #000; overflow: hidden; }
+        canvas { display: block; }
+        #back-btn {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            z-index: 999;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(0,191,255,0.5);
+            color: #00BFFF;
+            font-family: monospace;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: all 0.2s;
+        }
+        #back-btn:hover {
+            background: rgba(0,191,255,0.15);
+            border-color: #00BFFF;
+        }
+    </style>
+</head>
+<body>
+    <a id="back-btn" href="index.html">← メニューへ</a>
+    <script src="data.js"></script>
+    <script src="sketch_v3.js"></script>
+</body>
+</html>

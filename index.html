@@ -1,25 +1,239 @@
 <!DOCTYPE html>
+<!-- JavaScript / HTML
+     MatrixRain_launcher
+     バージョン選択メニュー（GitHub Pages 用ランチャー）
+     Version: 1.0.0
+-->
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matrix Dontyo (p5.js Animated Version)</title>
-    <!-- p5.js CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <title>Matrix Dontyo — バージョン選択</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            margin: 0;
-            padding: 0;
-            background-color: #000;
-            overflow: hidden; /* スクロールバー非表示 */
+            background: #000;
+            color: #00BFFF;
+            font-family: 'Noto Sans JP', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
-        canvas {
+
+        /* 背景キャンバス（デジタルレイン） */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.35;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .title {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            color: #00BFFF;
+            text-shadow: 0 0 20px #00BFFF, 0 0 40px #00BFFF88;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            animation: flicker 4s infinite;
+        }
+
+        .subtitle {
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            color: #F81983;
+            letter-spacing: 0.3em;
+            text-shadow: 0 0 10px #F81983;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
             display: block;
+            text-decoration: none;
+            background: rgba(0, 191, 255, 0.05);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: 12px;
+            padding: 24px 28px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,191,255,0.08), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before { left: 100%; }
+
+        .card:hover {
+            background: rgba(0, 191, 255, 0.12);
+            border-color: rgba(0, 191, 255, 0.8);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.3), inset 0 0 20px rgba(0, 191, 255, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .card-version {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            color: #F81983;
+            letter-spacing: 0.2em;
+            text-shadow: 0 0 8px #F81983;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            color: #00BFFF;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px #00BFFF88;
+        }
+
+        .card-desc {
+            font-size: clamp(0.75rem, 2.5vw, 0.88rem);
+            color: rgba(0, 191, 255, 0.65);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .card-arrow {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+            color: rgba(0,191,255,0.4);
+            transition: all 0.3s;
+        }
+
+        .card:hover .card-arrow {
+            color: #00BFFF;
+            right: 14px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 0.75rem;
+            color: rgba(0,191,255,0.3);
+            font-family: 'Share Tech Mono', monospace;
+            letter-spacing: 0.15em;
+        }
+
+        @keyframes flicker {
+            0%, 95%, 100% { opacity: 1; }
+            96% { opacity: 0.7; }
+            97% { opacity: 1; }
+            98% { opacity: 0.5; }
+            99% { opacity: 1; }
         }
     </style>
 </head>
 <body>
-    <script src="data.js"></script>
-    <script src="sketch.js"></script>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="container">
+    <div class="title">MATRIX DONTYO</div>
+    <div class="subtitle">夏目漱石『草枕』 — デジタルレイン</div>
+
+    <div class="cards">
+        <a class="card" href="v1.html">
+            <div class="card-version">VERSION 1</div>
+            <div class="card-title">シンプルレイン</div>
+            <div class="card-desc">雨 → メッセージ表示 → 暗転のシンプルな3段階シーケンス</div>
+            <span class="card-arrow">›</span>
+        </a>
+
+        <a class="card" href="v2.html">
+            <div class="card-version">VERSION 2</div>
+            <div class="card-title">シネマティック（テキスト壁）</div>
+            <div class="card-desc">雨 → 文字の壁 → 崩落 → メッセージ。発光エフェクト付き。</div>
+            <span class="card-arrow">›</span>
+        </a>
+
+        <a class="card" href="v3.html">
+            <div class="card-version">VERSION 3</div>
+            <div class="card-title">シネマティック（静止壁）</div>
+            <div class="card-desc">v2の改良版。壁のチカチカを抑え、より静粛な演出に。</div>
+            <span class="card-arrow">›</span>
+        </a>
+    </div>
+
+    <div class="footer">© 2026 MatrixRain p5.js — sumkj</div>
+</div>
+
+<script>
+// 背景の簡易デジタルレイン
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const chars = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖ詩生画出来時';
+const fontSize = 14;
+let columns = [];
+
+function initColumns() {
+    columns = [];
+    const cols = Math.floor(canvas.width / fontSize);
+    for (let i = 0; i < cols; i++) {
+        columns.push(Math.random() * canvas.height / fontSize * -1);
+    }
+}
+initColumns();
+window.addEventListener('resize', initColumns);
+
+function draw() {
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00BFFF';
+    ctx.font = fontSize + 'px monospace';
+
+    columns.forEach((y, i) => {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(char, i * fontSize, y * fontSize);
+        if (y * fontSize > canvas.height && Math.random() > 0.975) {
+            columns[i] = 0;
+        }
+        columns[i]++;
+    });
+}
+
+setInterval(draw, 50);
+</script>
 </body>
 </html>
